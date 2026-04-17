@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Weather Intelligence Platform | Risk Scoring & Decision Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="gradient-bg"></div>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <h1>Smart Weather Intelligence Platform</h1>
+            <span class="tagline">AI-Based Risk Scoring & Decision Support</span>
+        </div>
+        <div class="search-box">
+            <input type="text" id="locationInput" placeholder="Search city or coordinates (e.g., London, 52.52, 13.41)" autocomplete="off">
+            <button id="searchBtn" aria-label="Search">Search</button>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Section 1: Live Weather -->
+        <section class="hero-card" id="heroCard">
+            <div class="hero-placeholder" id="heroPlaceholder">
+                <p>Enter a location to view weather, AI predictions, risk scores, and decision support</p>
+                <span class="hint">Try: New York, Tokyo, 51.5074 -0.1278</span>
+            </div>
+            <div class="hero-content hidden" id="heroContent">
+                <h2 class="section-title">Live Weather</h2>
+                <div class="current-weather">
+                    <div class="location-name" id="locationName">—</div>
+                    <div class="temp-display">
+                        <span class="temp-value" id="currentTemp">—</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-desc" id="weatherDesc">—</div>
+                    <div class="current-stats">
+                        <span><strong>Humidity:</strong> <span id="humidity">—</span>%</span>
+                        <span><strong>Wind:</strong> <span id="windSpeed">—</span> km/h</span>
+                        <span><strong>Pressure:</strong> <span id="pressure">—</span> hPa</span>
+                        <span><strong>Rainfall:</strong> <span id="rainfall">—</span> mm</span>
+                    </div>
+                </div>
+                <div class="forecast-week" id="forecastWeek"></div>
+            </div>
+        </section>
+
+        <div class="swie-grid">
+        <!-- Section 2: AI Predictions -->
+        <section class="card predictions-card" id="predictionsCard">
+            <h2>AI Predictions</h2>
+            <p class="card-desc">ML-based weather classification (Rainy / Sunny / Cloudy / Storm)</p>
+            <div id="predictionsContent" class="predictions-content">
+                <div class="prediction-main">
+                    <span class="prediction-label">Predicted weather:</span>
+                    <span class="prediction-value" id="predictionValue">—</span>
+                </div>
+                <div class="prediction-prob">
+                    <span class="prediction-label">Probability:</span>
+                    <span class="prediction-value" id="predictionProbability">—</span>
+                </div>
+                <div id="probabilitiesBar" class="probabilities-bar"></div>
+            </div>
+        </section>
+
+        <!-- Section 3: Risk Meters -->
+        <section class="card risk-card" id="riskCard">
+            <h2>Risk Meters</h2>
+            <p class="card-desc">Flood Risk, Transport Safety, Crop Suitability (0–100)</p>
+            <div id="riskMeters" class="risk-meters">
+                <div class="risk-meter">
+                    <div class="risk-label">Flood Risk</div>
+                    <div class="gauge-wrap"><div class="gauge-fill" id="gaugeFlood"></div><div class="gauge-bg"></div></div>
+                    <div class="risk-value" id="riskFloodVal">—</div>
+                </div>
+                <div class="risk-meter">
+                    <div class="risk-label">Transport Safety</div>
+                    <div class="gauge-wrap"><div class="gauge-fill safety" id="gaugeTransport"></div><div class="gauge-bg"></div></div>
+                    <div class="risk-value" id="riskTransportVal">—</div>
+                </div>
+                <div class="risk-meter">
+                    <div class="risk-label">Crop Suitability</div>
+                    <div class="gauge-wrap"><div class="gauge-fill crop" id="gaugeCrop"></div><div class="gauge-bg"></div></div>
+                    <div class="risk-value" id="riskCropVal">—</div>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- Section 4: AI Decision Generator - Agriculture, Disaster, Transport -->
+        <section class="card advice-card full-width" id="adviceCard">
+            <h2>AI Decision Generator</h2>
+            <p class="card-desc">Automated advice for Agriculture, Disaster Preparedness, and Transport</p>
+            <div class="advice-grid">
+                <div class="advice-block">
+                    <h3>Agriculture</h3>
+                    <p id="agricultureAdvice" class="advice-text">—</p>
+                </div>
+                <div class="advice-block">
+                    <h3>Transport</h3>
+                    <p id="transportAdvice" class="advice-text">—</p>
+                </div>
+                <div class="advice-block disaster full-width">
+                    <h3>Disaster Preparedness</h3>
+                    <div id="disasterAdvice" class="disaster-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Climate Trends -->
+        <section class="dashboard-grid">
+            <div class="card analysis-card">
+                <h2>Trend Analysis</h2>
+                <p class="card-desc">Historical weather patterns</p>
+                <div id="trendStats" class="trend-stats"></div>
+                <div id="trendChart" class="chart-container"></div>
+                <p class="card-desc" style="margin-top:1rem;">Rainfall vs Time</p>
+                <div id="rainfallChart" class="chart-container"></div>
+            </div>
+            <div class="card forecast-card">
+                <h2>30-Day Forecast</h2>
+                <p class="card-desc">Temperature projection</p>
+                <div id="forecastChart" class="chart-container"></div>
+            </div>
+            <div class="card climate-card full-width">
+                <h2>Climate Projections (1980–2050)</h2>
+                <p class="card-desc">IPCC CMIP6 model</p>
+                <div id="climateChart" class="chart-container"></div>
+            </div>
+        </section>
+
+        <!-- Section 6: Model Comparison -->
+        <section class="card model-card full-width" id="modelCard">
+            <h2>Model Comparison</h2>
+            <p class="card-desc">Accuracy, Precision, Recall, F1-Score across ML models</p>
+            <div id="modelComparison" class="model-comparison"></div>
+        </section>
+
+        <!-- Section 7: Explainable AI -->
+        <section class="card explainable-card" id="explainableCard">
+            <h2>Explainable AI</h2>
+            <p class="card-desc">Why this prediction — reasons and feature importance</p>
+            <p class="reasons-label">Prediction: <strong id="explainPrediction">—</strong></p>
+            <p class="reasons-label">Reasons:</p>
+            <div id="predictionReasons" class="prediction-reasons"></div>
+            <div id="featureImportance" class="feature-importance"></div>
+            <div id="featureChart" class="chart-container"></div>
+        </section>
+
+        <!-- Section 8: Report & Map -->
+        <section class="card actions-card full-width">
+            <h2>Report & Map</h2>
+            <p class="card-desc">Download PDF report and view interactive risk map</p>
+            <div class="actions-row">
+                <a id="reportDownload" href="#" class="btn btn-primary" style="display:none;">Download PDF Report</a>
+                <div class="map-toggle">
+                    <button type="button" id="toggleMapBtn" class="btn btn-secondary">Show Interactive Map</button>
+                </div>
+            </div>
+            <div id="mapContainer" class="map-container hidden">
+                <iframe id="mapFrame" title="Risk map" src="" class="map-iframe"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>AI-Based Smart Weather Intelligence Platform with Risk Scoring and Decision Support • Data: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> • CMIP6</p>
+    </footer>
+
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
